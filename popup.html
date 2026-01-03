@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Native App Header Replica -->
+    <div class="app-header">
+        <div class="logo-container">
+            <div class="logo-glow"></div>
+            <img src="icon.png" class="logo-img">
+        </div>
+        <div class="title-group">
+            <div class="app-title">DẠ HÀNH STUDIO</div>
+            <div class="app-subtitle">Grok Token Extractor</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Main Actions -->
+        <button class="btn btn-primary" id="copyAll">
+             <span>⚡ COPY TOKEN DATA</span>
+        </button>
+        
+        <!-- Single Content Box with Blur -->
+        <div class="content-box">
+            <textarea id="combinedData" class="secure-blur" readonly placeholder="N/A"></textarea>
+            <div class="blur-hint">HOVER TO REVEAL</div>
+        </div>
+
+        <button class="btn btn-secondary" id="autoBypass">
+             🛡️ Auto Bypass CF
+        </button>
+
+        <div class="status-bar" id="time">System Idle</div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

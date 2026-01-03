@@ -1,0 +1,177 @@
+:root {
+    --bg-prime: #020617; /* Deepest Black */
+    --surface: #0f172a;
+    --primary: #3b82f6;
+    --primary-glow: rgba(59, 130, 246, 0.4);
+    --text-main: #f8fafc;
+    --text-sub: #64748b;
+    --border: #1e293b;
+    --font-stack: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+html {
+    box-sizing: border-box;
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+body {
+    background-color: var(--bg-prime);
+    color: var(--text-main);
+    font-family: var(--font-stack);
+    width: 240px !important;
+    /* Use auto or standard flow, avoid fit-content on body root if possible, or set plain height to debug */
+    min-height: 200px; 
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* Hide anything spilling out */
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+}
+
+/* --- Native App Replica Header (Centered) --- */
+.app-header {
+    height: 40px; /* Reduced to 40px */
+    background: rgba(15, 23, 42, 0.98);
+    border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    gap: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    z-index: 10;
+}
+
+.logo-container {
+    position: relative;
+    width: 20px; /* Tiny Logo */
+    height: 20px;
+}
+
+.logo-glow {
+    position: absolute;
+    inset: -2px;
+    background: rgba(59, 130, 246, 0.6);
+    border-radius: 50%;
+    filter: blur(4px);
+    opacity: 0.6;
+}
+
+.logo-img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.1);
+    object-fit: cover;
+}
+
+.title-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.app-title {
+    font-size: 9px; /* Tiny Font */
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    color: white;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.app-subtitle {
+    font-size: 6px;
+    color: #3b82f6;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-top: 1px;
+    opacity: 0.8;
+}
+/* --------------------------------- */
+
+.container {
+    padding: 10px; /* Very tight padding */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px; /* Tiny gaps */
+    background: var(--bg-prime);
+}
+
+.btn {
+    width: 100%;
+    padding: 7px; /* Slim buttons */
+    border-radius: 4px; /* Sharper corners */
+    font-weight: 700;
+    font-size: 9px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    outline: none;
+}
+
+/* ... existing button styles ... */
+
+.content-box {
+    position: relative;
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 4px 6px;
+    margin-top: 2px;
+}
+
+/* ... blur styles ... */
+
+.secure-blur {
+    filter: blur(5px) !important;
+    opacity: 0.4 !important;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.content-box:hover .secure-blur {
+    filter: blur(0) !important;
+    opacity: 1 !important;
+    user-select: text;
+}
+
+textarea::-webkit-scrollbar {
+    width: 3px;
+}
+textarea::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.05);
+}
+textarea::-webkit-scrollbar-thumb {
+    background: rgba(59,130,246,0.3);
+    border-radius: 2px;
+}
+
+.status-bar {
+    font-size: 8px;
+    color: #334155;
+    text-align: center;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.toast-active {
+    background: #10b981 !important;
+    color: white !important;
+    border-color: #10b981 !important;
+}
